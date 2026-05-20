@@ -1,0 +1,29 @@
+{
+  "name": "refined-plan-mode",
+  "version": "0.1.0",
+  "description": "Review AI coding-agent plans through a versioned local browser feedback loop.",
+  "author": {
+    "name": "Refined Plan Mode maintainers",
+    "url": "https://github.com/schalkneethling/refined-plan-mode"
+  },
+  "homepage": "https://github.com/schalkneethling/refined-plan-mode",
+  "repository": "https://github.com/schalkneethling/refined-plan-mode",
+  "license": "MIT",
+  "keywords": ["planning", "review", "codex", "agent-workflow"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Refined Plan Mode",
+    "shortDescription": "Review coding-agent plans in a local browser loop.",
+    "longDescription": "Refined Plan Mode writes versioned plan files, consumes structured feedback, and waits for approval before execution.",
+    "developerName": "Refined Plan Mode maintainers",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://github.com/schalkneethling/refined-plan-mode",
+    "defaultPrompt": [
+      "Use Refined Plan Mode to plan this change.",
+      "I submitted feedback. Continue with Refined Plan Mode.",
+      "The plan is approved. Continue with Refined Plan Mode."
+    ],
+    "brandColor": "#2563EB"
+  }
+}

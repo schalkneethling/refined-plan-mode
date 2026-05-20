@@ -22,50 +22,77 @@ This is an MVP built for local use. The core review loop works:
 Refined Plan Mode has two pieces:
 
 - a browser app in this repository for reviewing plan files
-- an agent skill plus slash-command prompts that keep the plan review loop consistent
+- Codex and Claude Code plugins that keep the plan review loop consistent
 
-Use the skill and commands in the coding-agent workspace where the actual work will happen. Then run this browser app against that workspace's `.plan-review` directory.
+Install the plugin for your coding-agent harness. Then run this browser app against the target workspace's `.plan-review` directory.
 
-### 1. Make the skill and commands available to your agent
+### 1. Install the plugin
 
-This repository includes the reusable agent files:
+#### Codex
 
-```text
-skills/refined-plan-mode/SKILL.md
-commands/rpm-start.md
-commands/rpm-feedback.md
-commands/rpm-advance.md
-commands/rpm-checkpoint.md
-commands/rpm-review.md
-commands/rpm-handoff.md
-commands/rpm-reset.md
-```
-
-If your agent can load skills and slash commands from a repository, keep these files where they are. If your agent expects global files, copy or symlink them into that agent's skills and commands locations. For Codex, local skills live under:
+This repository includes a repo-local Codex marketplace at:
 
 ```text
-$CODEX_HOME/skills/refined-plan-mode/SKILL.md
+.agents/plugins/marketplace.json
 ```
 
-After the skill and commands are available, start the review loop from the target project with:
+It points at the local plugin package:
 
 ```text
-/rpm:start <full initial task prompt>
+plugins/codex/refined-plan-mode
 ```
 
-Run this from an agent session that is already in plan mode. The text after `/rpm:start` should be the complete initial task you want the agent to plan around, just as you would normally describe the work before implementation.
+Enable or install the `refined-plan-mode` plugin from that marketplace in Codex.
 
-The command asks the plan-mode agent to use the Refined Plan Mode skill, inspect the project, write the first full plan to `.plan-review/plans/plan-v1.md`, and set `.plan-review/.current-version` to `v1`.
+#### Claude Code
 
-Some agents may treat slash-command text as guidance rather than a strict procedure. If the agent skips the file-writing steps, restate the required output in the initial prompt:
+From this repository, add the local Claude Code marketplace and install the plugin:
+
+```sh
+claude plugin marketplace add ./plugins/claude-code
+claude plugin install refined-plan-mode@refined-plan-mode
+```
+
+The Claude Code plugin package lives at:
 
 ```text
-/rpm:start <full initial task prompt>
-
-Use the Refined Plan Mode command exactly: inspect the repository, write the complete first plan to .plan-review/plans/plan-v1.md, set .plan-review/.current-version to v1, summarize briefly, and do not implement yet.
+plugins/claude-code/refined-plan-mode
 ```
 
-### 2. Run the browser reviewer
+### 2. Use natural prompts
+
+In the target project, ask your agent to use Refined Plan Mode:
+
+```text
+Use Refined Plan Mode to plan this change.
+```
+
+After submitting feedback in the browser:
+
+```text
+I submitted feedback in Refined Plan Mode. Continue.
+```
+
+After approving the plan:
+
+```text
+The plan is approved. Continue with Refined Plan Mode.
+```
+
+The plugin skill inspects `.plan-review` and chooses the next state transition:
+
+- no current plan: write `.plan-review/plans/plan-v1.md`, write `.plan-review/.current-version`, and wait for review
+- feedback for the current version: write the next plan version, update `.current-version`, and wait for review
+- current plan without feedback or approval: remind you that the plan is awaiting review
+- approved plan: read `.plan-review/approved-plan.md` and execute it
+
+When a plan is ready for review, the agent should also print the reviewer launch command with `PLAN_REVIEW_DIR` pointing at the target project's `.plan-review` directory:
+
+```sh
+PLAN_REVIEW_DIR=/absolute/path/to/target-project/.plan-review vp dev --host 127.0.0.1 --port 5173
+```
+
+### 3. Run the browser reviewer
 
 From this repository, install dependencies and start the app:
 
@@ -92,28 +119,32 @@ Approving a plan writes:
 .plan-review/approved-plan.md
 ```
 
-### 3. Continue the loop with commands
+### 4. Continue the loop
+
+The core loop is:
+
+```text
+Ask the agent to use Refined Plan Mode for a task
+Review in browser
+Submit feedback or approve
+Ask the agent to continue with Refined Plan Mode
+```
+
+Repeat review and feedback until the plan is approved. Once approved, ask the agent to continue with Refined Plan Mode so it can execute the approved plan.
+
+## Legacy Commands
+
+The plugin workflow above is the recommended path. The slash-command prompts remain in this repository as a compatibility layer for agents or local setups that still prefer explicit commands.
 
 Use these commands in the target project:
 
+- `/rpm:start` starts a plan review loop for the user's current task.
 - `/rpm:feedback` reads feedback for the current plan version, writes the next plan version, and advances `.plan-review/.current-version`.
 - `/rpm:review` asks the agent to audit the latest plan for quality before you review it.
 - `/rpm:advance` moves to the next state: execute an approved plan, incorporate feedback, wait for review, or start a new plan.
 - `/rpm:checkpoint` reports the current version, feedback status, approval status, and recommended next action.
 - `/rpm:handoff` creates a compact continuation summary for another agent or future session.
 - `/rpm/reset` empties the current `.plan-review` directory while keeping the directory itself.
-
-The core loop is:
-
-```text
-/rpm:start <full initial task prompt>
-review in browser
-/rpm:feedback
-review in browser
-/rpm:advance
-```
-
-Repeat review and feedback until the plan is approved. Once approved, `/rpm:advance` executes the approved plan.
 
 ## Manual Workflow
 
@@ -155,9 +186,15 @@ After submitting a review, feedback is written to:
 
 Ask the coding agent to read that file, address every comment, write the next plan version, and update `.plan-review/.current-version`.
 
-The slash commands above automate these prompts when your agent supports them.
+Whenever the agent writes a plan version that is ready for review, it should also include the command to launch this reviewer against the target workspace:
 
-## Suggested Agent Prompts
+```sh
+PLAN_REVIEW_DIR=/absolute/path/to/project/.plan-review vp dev --host 127.0.0.1 --port 5173
+```
+
+## Manual Agent Prompts
+
+These prompts are useful when you are not using the Codex or Claude Code plugin.
 
 For the first plan:
 

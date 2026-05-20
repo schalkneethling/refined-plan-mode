@@ -1,0 +1,19 @@
+{
+  "name": "refined-plan-mode",
+  "owner": {
+    "name": "Refined Plan Mode maintainers"
+  },
+  "description": "Claude Code plugins for the Refined Plan Mode review workflow.",
+  "version": "0.1.0",
+  "plugins": [
+    {
+      "name": "refined-plan-mode",
+      "displayName": "Refined Plan Mode",
+      "description": "Review AI coding-agent plans through a versioned local browser feedback loop.",
+      "version": "0.1.0",
+      "source": "./plugins/claude-code/refined-plan-mode",
+      "category": "Productivity",
+      "tags": ["planning", "review", "agent-workflow"]
+    }
+  ]
+}

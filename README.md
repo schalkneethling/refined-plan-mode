@@ -28,6 +28,41 @@ Install the plugin for your coding-agent harness. Then run this browser app agai
 
 ### 1. Install the plugin
 
+#### Claude Code
+
+Claude Code can install Refined Plan Mode directly from this GitHub repository because it includes a root marketplace at:
+
+```text
+.claude-plugin/marketplace.json
+```
+
+From Claude Code, add the marketplace and install the plugin:
+
+```text
+/plugin marketplace add schalkneethling/refined-plan-mode
+/plugin install refined-plan-mode@refined-plan-mode
+```
+
+Or use the Claude Code CLI:
+
+```sh
+claude plugin marketplace add schalkneethling/refined-plan-mode
+claude plugin install refined-plan-mode@refined-plan-mode
+```
+
+If you are developing locally from a clone, you can also add the repo-local marketplace:
+
+```sh
+claude plugin marketplace add ./plugins/claude-code
+claude plugin install refined-plan-mode@refined-plan-mode
+```
+
+Both marketplaces point at the same Claude Code plugin package:
+
+```text
+plugins/claude-code/refined-plan-mode
+```
+
 #### Codex
 
 This repository includes a repo-local Codex marketplace at:
@@ -42,22 +77,40 @@ It points at the local plugin package:
 plugins/codex/refined-plan-mode
 ```
 
-Enable or install the `refined-plan-mode` plugin from that marketplace in Codex.
+If you open this repository in Codex, the `refined-plan-mode` plugin should be available from the repo-local marketplace.
 
-#### Claude Code
+To use the plugin without opening this repository in Codex:
 
-From this repository, add the local Claude Code marketplace and install the plugin:
+1. Clone or download this repository.
+2. Copy or symlink `plugins/codex/refined-plan-mode` into a local plugin directory such as `~/plugins/refined-plan-mode`.
+3. Add a home-local Codex marketplace entry in `~/.agents/plugins/marketplace.json` that points at `./plugins/refined-plan-mode`.
 
-```sh
-claude plugin marketplace add ./plugins/claude-code
-claude plugin install refined-plan-mode@refined-plan-mode
+Example home-local Codex marketplace:
+
+```json
+{
+  "name": "local",
+  "interface": {
+    "displayName": "Local Plugins"
+  },
+  "plugins": [
+    {
+      "name": "refined-plan-mode",
+      "source": {
+        "source": "local",
+        "path": "./plugins/refined-plan-mode"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
 ```
 
-The Claude Code plugin package lives at:
-
-```text
-plugins/claude-code/refined-plan-mode
-```
+After that, install or enable `refined-plan-mode` from Codex's plugin UI.
 
 ### 2. Use natural prompts
 

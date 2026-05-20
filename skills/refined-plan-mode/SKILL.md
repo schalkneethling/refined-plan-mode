@@ -1,6 +1,6 @@
 # Refined Plan Mode
 
-Use this skill when the user asks to plan, review, revise, continue, checkpoint, hand off, reset, or execute work using Refined Plan Mode.
+Use this skill when the user asks to plan, review, revise, continue, checkpoint, handoff, reset, or execute work using Refined Plan Mode.
 
 This skill is additive to the agent's current planning guidance. It turns a plan into a versioned Markdown artifact that can be reviewed with line, range, and text-selection comments. The agent remains responsible for reading feedback, revising the plan, and moving only when the user has approved the plan or explicitly asks to proceed.
 
@@ -75,7 +75,7 @@ Whenever you write or advance to a plan version that is ready for user review, i
 Prefer an absolute path to the target project's `.plan-review` directory when you know it:
 
 ```sh
-PLAN_REVIEW_DIR=/absolute/path/to/target-project/.plan-review vp dev --host 127.0.0.1 --port 5173
+PLAN_REVIEW_DIR=/absolute/path/to/project/.plan-review vp dev --host 127.0.0.1 --port 5173
 ```
 
 If only a home-relative path is known, shell expansion is acceptable:

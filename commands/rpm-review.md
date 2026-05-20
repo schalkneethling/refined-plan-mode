@@ -12,7 +12,7 @@ Steps:
 6. Include the command to run from the Refined Plan Mode project root:
 
 ```sh
-PLAN_REVIEW_DIR=/absolute/path/to/current-project/.plan-review vp dev --host 127.0.0.1 --port 5173
+PLAN_REVIEW_DIR=/absolute/path/to/project/.plan-review vp dev --host 127.0.0.1 --port 5173
 ```
 
 Use the actual current project path when possible.

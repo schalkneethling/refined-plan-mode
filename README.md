@@ -89,7 +89,7 @@ The plugin skill inspects `.plan-review` and chooses the next state transition:
 When a plan is ready for review, the agent should also print the reviewer launch command with `PLAN_REVIEW_DIR` pointing at the target project's `.plan-review` directory:
 
 ```sh
-PLAN_REVIEW_DIR=/absolute/path/to/target-project/.plan-review vp dev --host 127.0.0.1 --port 5173
+PLAN_REVIEW_DIR=/absolute/path/to/project/.plan-review vp dev --host 127.0.0.1 --port 5173
 ```
 
 ### 3. Run the browser reviewer
@@ -98,7 +98,7 @@ From this repository, install dependencies and start the app:
 
 ```sh
 vp install
-PLAN_REVIEW_DIR=/absolute/path/to/target-project/.plan-review vp dev --host 127.0.0.1 --port 5173
+PLAN_REVIEW_DIR=/absolute/path/to/project/.plan-review vp dev --host 127.0.0.1 --port 5173
 ```
 
 Open:
@@ -144,7 +144,7 @@ Use these commands in the target project:
 - `/rpm:advance` moves to the next state: execute an approved plan, incorporate feedback, wait for review, or start a new plan.
 - `/rpm:checkpoint` reports the current version, feedback status, approval status, and recommended next action.
 - `/rpm:handoff` creates a compact continuation summary for another agent or future session.
-- `/rpm/reset` empties the current `.plan-review` directory while keeping the directory itself.
+- `/rpm:reset` empties the current `.plan-review` directory while keeping the directory itself.
 
 ## Manual Workflow
 

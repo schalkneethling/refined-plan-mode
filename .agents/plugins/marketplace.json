@@ -1,0 +1,20 @@
+{
+  "name": "refined-plan-mode",
+  "interface": {
+    "displayName": "Refined Plan Mode"
+  },
+  "plugins": [
+    {
+      "name": "refined-plan-mode",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/refined-plan-mode"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
